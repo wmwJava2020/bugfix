@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Shop - Order Confirmed</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>📚 Book Shop</h1>
+    <nav>
+        <a th:href="@{/menu}">Menu</a>
+        <a th:href="@{/orders}">Order History</a>
+    </nav>
+
+    <h2>Thanks, <span th:text="${order.customerName}"></span>!</h2>
+    <p>Order #<span th:text="${order.id}"></span> placed at
+        <span th:text="${order.placedAt}"></span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Qty</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.bookTitle}"></td>
+                <td th:text="${item.quantity}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="total">Total: $<span th:text="${order.total}"></span></p>
+</body>
+</html>

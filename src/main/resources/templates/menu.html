@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Shop - Menu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>📚 Book Shop</h1>
+    <nav>
+        <a th:href="@{/menu}">Menu</a>
+        <a th:href="@{/orders}">Order History</a>
+    </nav>
+
+    <p th:if="${error}" class="error" th:text="${error}"></p>
+
+    <h2>Catalog</h2>
+    <form th:action="@{/order}" method="post">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="book : ${books}">
+                    <td th:text="${book.title}"></td>
+                    <td th:text="${book.author}"></td>
+                    <td th:text="${'$' + book.price}"></td>
+                    <td>
+                        <input type="hidden" name="bookId" th:value="${book.id}">
+                        <input type="number" name="quantity" value="0" min="0" max="20">
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            <label for="customerName">Your name:</label><br>
+            <input type="text" id="customerName" name="customerName" required>
+        </p>
+
+        <p><em>Loyalty perk: order 5 or more books in one go and get 10% off!</em></p>
+
+        <button type="submit">Place Order</button>
+    </form>
+</body>
+</html>
